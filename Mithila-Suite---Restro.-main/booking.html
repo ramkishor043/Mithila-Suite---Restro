@@ -1,0 +1,299 @@
+<section class="booking-section">
+  <h2>Book Your Room</h2>
+
+  <form id="bookingForm" action="save_booking.php" method="POST">
+    
+    <div id="roomContainer">
+      <div class="room-item">
+        <label>Room Type:</label>
+        <select name="room_type[]" class="room-type" required>
+          <option value="Single" data-price="1200">Single - NRS 1200/night</option>
+          <option value="Double" data-price="1800">Double - NRS 1800/night</option>
+          <option value="Deluxe" data-price="2500">Deluxe - NRS 2500/night</option>
+        </select>
+
+        <div class="row">
+          <label>Adults:</label>
+          <input type="number" name="adults[]" min="1" value="1" required>
+          <label>Children:</label>
+          <input type="number" name="children[]" min="0" value="0" required>
+        </div>
+
+        <div class="row">
+          <label>Check-In (B.S.):</label>
+          <input type="text" class="nepali-date checkin" name="checkin_bs[]" placeholder="YYYY-MM-DD" required>
+          <label>Check-Out (B.S.):</label>
+          <input type="text" class="nepali-date checkout" name="checkout_bs[]" placeholder="YYYY-MM-DD" required>
+          <input type="hidden" name="checkin_ad[]">
+          <input type="hidden" name="checkout_ad[]">
+        </div>
+
+        <p class="room-price">Total: NRS <span class="price">0</span></p>
+        <button type="button" class="removeRoom">X Remove</button>
+      </div>
+    </div>
+
+    <button type="button" id="addRoom">+ Add Room</button>
+
+    
+    <h3>Your Details</h3>
+
+    <label for="fullname">Full Name:</label>
+    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required pattern="[A-Za-z\s]+" title="Only alphabets allowed">
+
+    <label for="contact">Contact Number:</label>
+    <input type="number" id="contact" name="contact" placeholder="Enter your contact number" required>
+
+    <label for="citizenship">Citizenship / ID No.:</label>
+    <input type="number" id="citizenship" name="citizenship" placeholder="Enter your ID number" required>
+
+    <label for="address">Address:</label>
+    <input type="text" id="address" name="address" placeholder="Enter your address" required>
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" placeholder="Additional request or message"></textarea>
+
+    
+    <div class="final-price">
+      <p>Grand Total: NRS <span id="grandTotal">0</span></p>
+    </div>
+
+    <button type="submit" class="bookBtn">Book Now</button>
+    <button type="reset" class="resetBtn">Reset</button>
+
+  </form>
+</section>
+
+<!-- ===== Nepali Date Picker (B.S.) – include once on the page ===== -->
+<link rel="stylesheet" href="https://unpkg.com/nepali-date-picker@2.0.2/dist/nepaliDatePicker.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/nepali-date-picker@2.0.2/dist/nepaliDatePicker.min.js" crossorigin="anonymous"></script>
+
+<style>
+.booking-section{
+  max-width:700px;
+  margin:20px auto;
+  padding:20px;
+  background:#fff3e6;
+  border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  font-family:Arial, sans-serif;
+}
+.booking-section h2{
+  text-align:center;
+  color:orangered;
+  margin-bottom:15px;
+}
+.room-item{
+  background:#ffe0cc;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.room-item label{
+  font-size:14px;
+  color:#444;
+  margin-right:6px;
+}
+.room-item select,.room-item input{
+  padding:6px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  margin:4px 6px;
+}
+.row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.row input[type="number"]{
+  width:110px;
+}
+.row .nepali-date{
+  width:155px;
+}
+.room-price{
+  font-weight:bold;
+  color:#d32f2f;
+  margin-top:8px;
+}
+.removeRoom{
+  background:red;
+  color:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  float:right;
+}
+#addRoom{
+  background:orangered;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  margin-top:10px
+}
+.booking-section h3{
+  margin-top:18px;
+  color:#333;
+}
+label{
+  font-weight:bold;
+  display:block;
+  margin-top:10px;
+  color:#333;
+}
+input,textarea{
+  width:100%;
+  padding:8px;
+  margin:6px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+.final-price{
+  background:#ffebd6;
+  padding:10px;
+  border-radius:8px;
+  font-size:18px;
+  text-align:center;
+  margin-top:12px;
+}
+.bookBtn{
+  width:100%;
+  padding:12px;
+  background:orangered;
+  border:none;
+  color:white;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:15px
+}
+.bookBtn:hover{
+  background:darkred
+}
+.resetBtn{
+  width:100%;
+  padding:12px;
+  background:rgb(48, 48, 48);
+  border:none;
+  color:white;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:15px
+}
+.resetBtn:hover{
+  background:rgb(0, 0, 0)
+  }
+</style>
+
+<script>
+const RATES = { Single: 1200, Double: 1800, Deluxe: 2500 };
+
+function initNepaliPickers(container){
+  $(container).find('.nepali-date').each(function(){
+    $(this).nepaliDatePicker({
+      dateFormat: "%y-%m-%d", 
+      closeOnDateSelect: true
+    });
+
+    $(this).on("dateChange dateSelect", function(){
+      const room = this.closest(".room-item");
+      updateRoomPrice(room);
+      calculateGrandTotal();
+    });
+  });
+}
+
+function bsStringToAdDate(bsStr){
+  if(!bsStr) return null;
+  try{
+    const parsed = calendarFunctions.parseFormattedBsDate("%y-%m-%d", bsStr);
+    const ad = calendarFunctions.getAdDateByBsDate(parsed.bsYear, parsed.bsMonth, parsed.bsDate);
+    return new Date(ad.adYear || ad.getFullYear?.() || ad.year, (ad.adMonth ? ad.adMonth - 1 : ad.getMonth?.()), ad.adDate || ad.getDate?.());
+  }catch(e){
+    return null;
+  }
+}
+
+function bsNights(checkinBS, checkoutBS){
+  const inAd = bsStringToAdDate(checkinBS);
+  const outAd = bsStringToAdDate(checkoutBS);
+  if(!inAd || !outAd) return 0;
+  const ms = outAd - inAd;
+  const nights = Math.floor(ms / (1000*60*60*24));
+  return nights > 0 ? nights : 0;
+}
+
+function updateRoomPrice(room){
+  const typeSel = room.querySelector(".room-type");
+  const price = parseInt(typeSel.options[typeSel.selectedIndex].dataset.price, 10);
+  const checkinBS = room.querySelector(".checkin")?.value;
+  const checkoutBS = room.querySelector(".checkout")?.value;
+
+  const nights = bsNights(checkinBS, checkoutBS);
+  const total = price * nights;
+  room.querySelector(".price").innerText = isNaN(total) ? 0 : total;
+
+  const cinAD = bsStringToAdDate(checkinBS);
+  const coutAD = bsStringToAdDate(checkoutBS);
+  room.querySelector("input[name='checkin_ad[]']").value = cinAD ? cinAD.toISOString().slice(0,10) : "";
+  room.querySelector("input[name='checkout_ad[]']").value = coutAD ? coutAD.toISOString().slice(0,10) : "";
+}
+
+function calculateGrandTotal(){
+  let sum = 0;
+  document.querySelectorAll(".room-item .price").forEach(p=>{
+    const v = parseInt(p.textContent || "0", 10);
+    if(!isNaN(v)) sum += v;
+  });
+  document.getElementById("grandTotal").innerText = sum;
+}
+
+document.getElementById("addRoom").addEventListener("click", function(){
+  const template = document.querySelector(".room-item");
+  const roomItem = template.cloneNode(true);
+
+  roomItem.querySelector(".room-type").selectedIndex = 0;
+  roomItem.querySelector("input[name='adults[]']").value = 1;
+  roomItem.querySelector("input[name='children[]']").value = 0;
+  roomItem.querySelector(".checkin").value = "";
+  roomItem.querySelector(".checkout").value = "";
+  roomItem.querySelector(".price").innerText = "0";
+  roomItem.querySelector("input[name='checkin_ad[]']").value = "";
+  roomItem.querySelector("input[name='checkout_ad[]']").value = "";
+
+  document.getElementById("roomContainer").appendChild(roomItem);
+  initNepaliPickers(roomItem);
+});
+
+document.addEventListener("click", function(e){
+  if(e.target.classList.contains("removeRoom")){
+    if(document.querySelectorAll(".room-item").length > 1){
+      e.target.closest(".room-item").remove();
+      calculateGrandTotal();
+    }
+  }
+});
+
+document.addEventListener("change", function(e){
+  if(e.target.closest(".room-item") && (e.target.classList.contains("room-type"))){
+    updateRoomPrice(e.target.closest(".room-item"));
+    calculateGrandTotal();
+  }
+});
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  document.querySelectorAll(".room-item").forEach(room => updateRoomPrice(room));
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  initNepaliPickers(document);
+});
+</script>

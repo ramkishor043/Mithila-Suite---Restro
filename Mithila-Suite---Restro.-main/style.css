@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Tagesschrift&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0%;
+    padding: 0%;
+    transition: all 0.5s linear;
+    text-transform: capitalize;
+    color: white;
+    text-decoration: none;
+    font-family: sans-serif;
+}
+body{
+    background-color: #f0f0f0;
+    font-family: "Poppins", sans-serif;
+}
+header{
+    position: relative;
+    padding: 0;
+    background-image: url(bg.jpg);
+    background: linear-gradient(rgba(0,0,0,0.6)rgba(0,0,0,0.3)), ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    }
+label {
+    font-size: 1rem;
+    font-weight: bold;
+    flex: 2;
+    padding: 0%;
+    color: rgb(253, 253, 253);
+    align-items: center;
+    margin-left: 5px;
+    margin-right: auto;
+    text-transform: uppercase;
+}
+.logo{
+    width: 3rem;
+    margin: 3px ;
+    padding: 3px;
+    margin-right: 1%;
+}
+.logobar{
+    width: 1%;
+    margin-right: 0;
+}
+
+.navbar{
+    width: 100%;
+    padding-right: auto;
+    background-color: rgba(0,0,0,.5);
+    border-radius: 0px 0px 15px 15px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+    top: 0;
+    position: fixed;
+}
+.nav_items{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+ 
+}
+.item{
+    display: flex;
+    justify-content: center;
+    margin-left: auto;
+}
+.item li{
+    list-style: none;
+    padding: 0.5rem;
+    line-height: 4px;
+    margin: 0.5px; 
+
+}
+.item li a{
+    text-decoration: none;
+    font-size: 17px;
+    color: white;
+    text-transform: uppercase;
+    transition: 0.5s;
+    font-weight: 500;
+    letter-spacing: 1px;
+    
+}
+.itekm a::before{
+     content: '';
+     width: 0;
+     height: 2px;
+     background-color: orangered;
+     display: block;
+     margin: auto;
+     transition: 0.5s;
+
+}
+.itekm a:hover::before{
+    width: 100%;
+
+}
+
+.btn{
+    padding: 9px 15px ;
+    margin: 10px;
+    font-size: 18px;
+    color: black;
+    background-color: orange;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: 2px solid orangered;
+    transition: all 0.5s ease-out;
+}
+.nav_menu{
+    display: none;
+    
+}
+h1{
+    font-size: 50px;
+    color: white;
+    text-shadow: black;
+    position: absolute;
+    top: 0;
+    text-align: center;
+    padding: 16%;
+
+}
+-p{
+    font-size: 20px;
+    position: absolute;
+    top: 0;
+    padding: 80%;
+}
+li :hover{
+    background-color: orangered;
+    font-weight: 500;
+    padding: 5px;
+    font-style: bold;
+}
+.main{
+    width: 80%;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+    color: white;
+}
+.heading_1{
+    font-size: 2em;
+    color: black;
+    
+}
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+.heading_2{
+    font-size: 2.5em;
+    padding: 1.5% 0;
+    font-family: 'Architects Daughter', cursive;
+    font-style: italic;
+    color: #ffffff; /* Teal color */
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+.heading_3{
+    font-size: 2.5em;
+    padding: 1.5% 0;
+    font-family:'Dancing Script', cursive;
+    font-style: italic;
+    color: #ff4800; /* Gold color */
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    
+}
+.main_btn{
+    display: flex;
+}
+.btn_btn1:hover{
+    background-color: transparent;
+}
+.btn_btn2{
+    background-color: transparent;
+    margin-left: 1%;
+    align-items: center;
+    display: flex;
+
+}
+.btn_btn2 i{
+    font-size: 2em;
+    margin-right: 6px;
+    color: orangered;
+}
+.btn_btn2:hover{
+    background-color: orangered;
+}
+.btn_btn2:hover i{
+    color: #fff;
+}
+/* __________services */
+.services{
+  font-size: 2rem;               
+  color: #333;                   
+  text-align: center;            
+  margin-top: 30px;          
+  font-weight: 600;              
+  position: relative;
+  padding-bottom: 10px;
+  font-family:Verdana, Geneva, Tahoma, sans-serif ;
+}
+.card-container{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 0%;
+    height: auto;
+    
+}
+.card{
+    height: auto;
+    width: 325px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 2px 4px rgba(0,0,0,0.2);
+    margin: 20px;
+    box-sizing: border-box;
+    
+
+}
+.card img{
+    width: 100%;
+    height: 70%;
+    display: block;
+  object-fit: cover;
+}
+.card-content{
+    padding: 16px;
+    box-sizing: border-box ;
+
+}
+.card-content h3{
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #ff4800;
+
+}
+.card-content p{
+    color: black;
+    font-size: 1px;
+    line-height: 1.3;
+}
+.card-content .btn-card{
+    display: inline-block;
+    padding: 8px 16px;
+    text-align: center;
+    background-color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    
+}
+/*about*/
+.about-section {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 50px 20px;
+      background-color: #fff;
+      max-width: 1200px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+      padding: 20px;
+    }
+
+    .about-text h2 {
+      font-size: 2.5em;
+      color: orangered;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      color: black;
+    }
+
+    
+
+    @media (max-width: 768px) {
+      .about-section {
+        flex-direction: column;
+      }
+    }
+/*map*/
+.map-container{
+    width: 80%;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    padding-left: 20%;
+    overflow: hidden;
+}
+.map-container iframe{
+    width: 100%;
+}
+.map-container h1{
+    text-align: center;
+}
+/*Footer*/
+footer{
+        background: #343434;
+        padding-top: 10px;
+        width: auto;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        color: white;
+        margin-top: none;
+    }
+    .f_container{
+        width: auto;
+        margin: 2%;
+        display: flex;
+        justify-content: center;
+    }
+    .footer-content{
+        width: 33.3%;
+    }
+    
+    .quick-links,.follow-us,.f_contact {
+        font-size: 28px;
+        margin-bottom: 15px;
+        text-align: center;
+        justify-content: center;
+    }
+    
+    .footer-content p{
+        width:190px;
+        margin: auto;
+        padding: auto;
+        justify-content: center;
+        text-align: center;
+        line-height: 30px;
+    }
+    
+    .footer-content ul{
+        text-align: center;
+    }
+    .list{
+        padding: 0;
+        justify-content: center;
+    }
+    .list li{
+        width: auto;
+        text-align: center;
+        justify-content: center;
+        list-style-type:none;
+        padding: 7px;
+        position: relative;
+    }
+    .list li::before{
+        content: '';
+        position: absolute;
+        transform: translate(-50%,-50%);
+        left: 50%;
+        top: 100%;
+        width: 0;
+        height: 2px;
+        background: #f18930;
+        transition-duration: .5s;
+    }
+    .list li:hover::before{
+        width: 70px;
+    }
+    .social-icons{
+        text-align: center;
+        padding: 0;
+    }
+    .social-icons li{
+        display: inline-block;
+        text-align: center;
+        padding: 5px;
+    }
+    .social-icons i{
+        color: white;
+        font-size: 25px;
+    }
+    a{
+        text-decoration: none;
+    }
+    a:hover{
+        color: #f18930;
+    }
+    .social-icons i:hover{
+        color: #f18930;
+    }
+    .bottom-bar{
+        background: #f18930;
+        text-align: center;
+        padding: 10px 0;
+        margin-top: 50px;
+    }
+    .bottom-bar p{
+        color: #343434;
+        margin: 0;
+        font-size: 16px;
+        padding: 7px;
+    }
+

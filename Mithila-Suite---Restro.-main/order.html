@@ -1,0 +1,205 @@
+<section class="order-section">
+  <h2> Order Your Food</h2>
+
+  <div id="orderItemsContainer"></div>
+  <button type="button" id="addItemBtn">+ Add Item</button>
+
+  <div class="total">
+    <strong>Total: Rs. <span id="totalPrice">0</span></strong>
+  </div>
+
+  <form action="order_process.php" method="POST" id="orderForm">
+    <input type="hidden" name="order_items" id="orderItems">
+    <input type="hidden" name="total_price" id="totalPriceInput">
+
+    <h3>Delivery Details</h3>
+    <input type="text" name="customer_name" placeholder="Full Name" required>
+    <input type="text" name="customer_contact" placeholder="Contact Number" required>
+    <textarea name="customer_address" placeholder="Delivery Address" required></textarea>
+    <textarea name="customer_message" placeholder="Message (optional)"></textarea>
+
+    <button type="submit" class="submit">Place Order</button>
+    <button type="reset" class="reset">Reset</button>
+
+  </form>
+</section>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff8f2;
+}
+.order-section {
+  max-width: 650px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  border-top: 6px solid orangered;
+}
+.order-section h2 {
+  text-align: center;
+  color: orangered;
+  margin-bottom: 20px;
+}
+.food-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.food-row select, .food-row input {
+  margin-right: 10px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+.food-row input[type=number] {
+  width: 70px;
+}
+#addItemBtn {
+  background: orangered;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+#addItemBtn:hover {
+  background: #cc3700;
+}
+.total {
+  margin: 20px 0;
+  font-size: 18px;
+  text-align: right;
+  color: #333;
+}
+form input, form textarea, form button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+form  .submit{
+  background: orangered;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+form .submit:hover {
+  background: #cc3700;
+}
+form  .reset{
+  background: rgb(53, 53, 53);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+form  .reset:hover {
+  background: #000000;
+}
+</style>
+
+<script>
+// ===== Food Menu  =====
+const foodMenu = {
+  
+  "Veg Biryani": 280,
+  "Chiken Biryani": 350,
+  "Mutton Biryani": 450,
+  "Mithila Thali (Veg)": 300,
+  "Chicken Thali ": 299,
+  "Mutton Thali": 399,
+  "Fish Thali ": 349,
+  "Pizza": 325,
+  "Burger": 280,
+  "Khaja Set (veg)": 160,
+  "Chicken Khaja Set ": 220,
+  "Pasta": 200,
+  "Momo": 120,
+  "Fried Rice": 180,
+  "Chicken Curry": 300,
+  "Rice": 100,
+  "Chowmein": 160,
+  "Sandwich": 130,
+  "Soup": 110,
+  "Cold Drink": 80,
+  "Ice Cream": 100,
+  "Newari Set": 200,
+  "Chocolate Milkshake": 199,
+
+};
+
+const container = document.getElementById('orderItemsContainer');
+const addBtn = document.getElementById('addItemBtn');
+const totalPriceEl = document.getElementById('totalPrice');
+const orderItemsInput = document.getElementById('orderItems');
+const totalPriceInput = document.getElementById('totalPriceInput');
+
+function createFoodRow() {
+  const row = document.createElement('div');
+  row.classList.add('food-row');
+
+  const select = document.createElement('select');
+  for (let item in foodMenu) {
+    let option = document.createElement('option');
+    option.value = item;
+    option.textContent = `${item} (Rs.${foodMenu[item]})`;
+    select.appendChild(option);
+  }
+
+  const qty = document.createElement('input');
+  qty.type = 'number';
+  qty.value = 1;
+  qty.min = 1;
+
+  const removeBtn = document.createElement('button');
+  removeBtn.textContent = "X";
+  removeBtn.style.background = "transparent";
+  removeBtn.style.border = "none";
+  removeBtn.style.cursor = "pointer";
+  removeBtn.onclick = () => {
+    row.remove();
+    updateTotal();
+  };
+
+  row.appendChild(select);
+  row.appendChild(qty);
+  row.appendChild(removeBtn);
+  container.appendChild(row);
+
+  select.addEventListener('change', updateTotal);
+  qty.addEventListener('input', updateTotal);
+
+  updateTotal();
+}
+
+function updateTotal() {
+  let total = 0;
+  let items = [];
+
+  document.querySelectorAll('.food-row').forEach(row => {
+    let food = row.querySelector('select').value;
+    let qty = parseInt(row.querySelector('input').value) || 1;
+    let price = foodMenu[food];
+    total += qty * price;
+    items.push(`${food} x${qty}`);
+  });
+
+  totalPriceEl.textContent = total;
+  orderItemsInput.value = items.join(", ");
+  totalPriceInput.value = total;
+}
+
+addBtn.addEventListener('click', createFoodRow);
+
+createFoodRow();
+</script>
